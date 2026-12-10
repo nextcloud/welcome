@@ -34,6 +34,15 @@ The widget supports different languages by appending `_lang` to the specified fi
 
 (If the user has no specific language setting, the default language of the Nextcloud instance will be used.)
 
+### Audit log
+
+When the `admin_audit` app is enabled, these actions are written to the audit log. On Nextcloud 36 and later each entry carries the operation id.
+
+| Operation | Logged when |
+| --- | --- |
+| `welcome.content_source.updated` | An admin chooses the user or Markdown file the widget content is read from (file path and user id) |
+| `welcome.widget.enabled_for_all` | An admin adds the widget to the dashboard of all users |
+
 ### Screenshot
 
 ![Welcome widget example](img/screenshot1.jpg)
