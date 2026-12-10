@@ -8,6 +8,7 @@
 namespace OCA\Welcome\Controller;
 
 use OC\User\NoUserException;
+use OCA\Welcome\AuditLog\Operation;
 use OCA\Welcome\Service\FileService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -15,6 +16,7 @@ use OCP\AppFramework\Http\DataDisplayResponse;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Config\IUserConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\Files\InvalidPathException;
 use OCP\Files\NotFoundException;
 use OCP\Files\NotPermittedException;
@@ -32,6 +34,7 @@ class ConfigController extends Controller {
 		private IAppConfig $appConfig,
 		private FileService $fileService,
 		private IUserManager $userManager,
+		private IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -50,6 +53,12 @@ class ConfigController extends Controller {
 			} else {
 				$this->appConfig->setAppValueString($key, $value, lazy: true);
 			}
+		}
+		if (array_key_exists('filePath', $values) || array_key_exists('userId', $values)) {
+			$this->eventDispatcher->dispatchTyped(Operation::ContentSourceUpdated->event('Welcome widget content source was set to file %s of user %s', [
+				'filePath' => $this->appConfig->getAppValueString('filePath'),
+				'userId' => $this->appConfig->getAppValueString('userId', lazy: true),
+			]));
 		}
 		return new DataResponse(1);
 	}
@@ -96,6 +105,7 @@ class ConfigController extends Controller {
 			$this->userManager->callForAllUsers(function (IUser $user) {
 				$this->enableUserWidget($user->getUID());
 			});
+			$this->eventDispatcher->dispatchTyped(Operation::WidgetEnabledForAll->event('Welcome widget was added to the dashboard of all users'));
 			return new DataResponse([]);
 		} catch (\Exception|\Throwable $e) {
 			return new DataResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
