@@ -6,6 +6,8 @@
     "Failed to save welcome admin options" : "No s'han pogut desar les opcions d'administrador de benvinguda",
     "Choose markdown welcome content file" : "Trieu el fitxer markdown de contingut de benvinguda",
     "Choose" : "Tria",
+    "The Welcome widget is now enabled for all active users" : "Ara el giny de benvinguda està habilitat per a tots els usuaris actius",
+    "Failed to enable the Welcome widget" : "No s'ha pogut habilitar el giny de benvinguda",
     "Welcome widget" : "Giny de benvinguda",
     "The dashboard welcome widget will be displayed for all users only if you choose a markdown file." : "El giny de benvinguda del tauler es mostrarà per a tots els usuaris només si trieu un fitxer markdown.",
     "Markdown content file" : "Fitxer de contingut Markdown",
@@ -16,6 +18,7 @@
     "Support text" : "Text d’assistència",
     "Example: Call {name} to get help." : "Exemple: truqueu a {name} per obtenir ajuda.",
     "{name} will be replaced by the support user name" : "{name} se substituirà pel nom d'usuari d'assistència",
+    "Enable the widget for all users" : "Habilita el giny per a tots els usuaris",
     "No welcome content" : "No hi ha contingut de benvinguda",
     "Talk to your support contact ({name})" : "Parla amb el teu contacte d'assistència ({name})",
     "Talk to {name}" : "Parla amb {name}"
