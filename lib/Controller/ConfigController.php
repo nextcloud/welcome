@@ -8,6 +8,8 @@
 namespace OCA\Welcome\Controller;
 
 use OC\User\NoUserException;
+use OCA\Welcome\AuditLog\AuditLogger;
+use OCA\Welcome\AuditLog\Operation;
 use OCA\Welcome\Service\FileService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -32,6 +34,7 @@ class ConfigController extends Controller {
 		private IAppConfig $appConfig,
 		private FileService $fileService,
 		private IUserManager $userManager,
+		private AuditLogger $auditLogger,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -50,6 +53,22 @@ class ConfigController extends Controller {
 			} else {
 				$this->appConfig->setAppValueString($key, $value, lazy: true);
 			}
+		}
+		if (array_key_exists('filePath', $values)) {
+			$filePath = $values['filepath'];
+			if ($filePath === '') {
+				$this->auditLogger->log(Operation::WidgetDisabled, 'Welcome widget was disabled by removing its content file');
+			} else {
+				$this->auditLogger->log(Operation::ContentSourceUpdated, 'Welcome widget content was set to file %s',
+					['filePath' => $filePath,]
+				);
+
+			}
+		}
+		if (array_key_exists('supportUserId', $values)) {
+			$this->auditLogger->log(Operation::SupportContactUpdated, 'Welcome widget support contact was set to "%s"', [
+				'supportUserId' => $values['supportUserId'],
+			]);
 		}
 		return new DataResponse(1);
 	}
@@ -96,6 +115,7 @@ class ConfigController extends Controller {
 			$this->userManager->callForAllUsers(function (IUser $user) {
 				$this->enableUserWidget($user->getUID());
 			});
+			$this->auditLogger->log(Operation::WidgetEnabledForAll, 'Welcome widget was added to the dashboard of all users');
 			return new DataResponse([]);
 		} catch (\Exception|\Throwable $e) {
 			return new DataResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);

@@ -10,7 +10,7 @@
 		}
 	],
 	"require": {
-		"php": "^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5",
+		"php": "^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5",
 		"bamarni/composer-bin-plugin": "^1.8"
 	},
 	"require-dev": {
@@ -33,7 +33,7 @@
 			"@composer bin all update --ansi",
 			"composer dump-autoload"
 		],
-		"test": "phpunit --configuration tests/phpunit.xml"
+		"test:unit": "phpunit tests -c tests/phpunit.xml --colors=always --fail-on-warning --fail-on-risky"
 	},
 	"config": {
 		"optimize-autoloader": true,

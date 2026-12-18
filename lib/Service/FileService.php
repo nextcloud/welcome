@@ -163,7 +163,6 @@ class FileService {
 			$supportText = null;
 		}
 
-
 		$file = $this->getWidgetFile();
 		if ($file !== null) {
 			$content = $file->getContent();
