@@ -36,7 +36,7 @@
 	<screenshot>https://github.com/nextcloud/welcome/raw/main/img/screenshot1.jpg</screenshot>
 	<dependencies>
 		<php min-version="8.1"/>
-		<nextcloud min-version="32" max-version="35"/>
+		<nextcloud min-version="32" max-version="36"/>
 	</dependencies>
 	<settings>
 		<admin>OCA\Welcome\Settings\Admin</admin>
