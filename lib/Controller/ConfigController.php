@@ -8,6 +8,7 @@
 namespace OCA\Welcome\Controller;
 
 use OC\User\NoUserException;
+use OCA\Welcome\AuditLog\AuditLogger;
 use OCA\Welcome\AuditLog\Operation;
 use OCA\Welcome\Service\FileService;
 use OCP\AppFramework\Controller;
@@ -16,7 +17,6 @@ use OCP\AppFramework\Http\DataDisplayResponse;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Config\IUserConfig;
-use OCP\EventDispatcher\IEventDispatcher;
 use OCP\Files\InvalidPathException;
 use OCP\Files\NotFoundException;
 use OCP\Files\NotPermittedException;
@@ -34,7 +34,7 @@ class ConfigController extends Controller {
 		private IAppConfig $appConfig,
 		private FileService $fileService,
 		private IUserManager $userManager,
-		private IEventDispatcher $eventDispatcher,
+		private AuditLogger $auditLogger,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -55,18 +55,20 @@ class ConfigController extends Controller {
 			}
 		}
 		if (array_key_exists('filePath', $values)) {
-			$filePath = $this->appConfig->getAppValueString('filePath');
-			$this->eventDispatcher->dispatchTyped($filePath === ''
-				? Operation::WidgetDisabled->event('Welcome widget was disabled by removing its content file')
-				: Operation::ContentSourceUpdated->event('Welcome widget content was set to file %s of user %s', [
-					'filePath' => $filePath,
-					'fileOwner' => $this->appConfig->getAppValueString('userId', lazy: true),
-				]));
+			$filePath = $values['filepath'];
+			if($filePath === ''){
+				$this->auditLogger->log(Operation::WidgetDisabled, 'Welcome widget was disabled by removing its content file');
+			} else {
+				$this->auditLogger->log(Operation::ContentSourceUpdated, 'Welcome widget content was set to file %s', 
+					['filePath' => $filePath,]
+				);
+
+			}
 		}
 		if (array_key_exists('supportUserId', $values)) {
-			$this->eventDispatcher->dispatchTyped(Operation::SupportContactUpdated->event('Welcome widget support contact was set to "%s"', [
-				'supportUserId' => $this->appConfig->getAppValueString('supportUserId', lazy: true),
-			]));
+			$this->auditLogger->log(Operation::SupportContactUpdated, 'Welcome widget support contact was set to "%s"', [
+				'supportUserId' => $values['supportUserId'],
+			]);
 		}
 		return new DataResponse(1);
 	}
@@ -113,7 +115,7 @@ class ConfigController extends Controller {
 			$this->userManager->callForAllUsers(function (IUser $user) {
 				$this->enableUserWidget($user->getUID());
 			});
-			$this->eventDispatcher->dispatchTyped(Operation::WidgetEnabledForAll->event('Welcome widget was added to the dashboard of all users'));
+			$this->auditLogger->log(Operation::WidgetEnabledForAll, 'Welcome widget was added to the dashboard of all users');
 			return new DataResponse([]);
 		} catch (\Exception|\Throwable $e) {
 			return new DataResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
