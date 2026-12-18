@@ -9,8 +9,6 @@ declare(strict_types=1);
 
 namespace OCA\Welcome\AuditLog;
 
-use OCP\Log\Audit\CriticalActionPerformedEvent;
-
 /**
  * Admin audit log operations of this app.
  */

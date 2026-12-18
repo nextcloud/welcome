@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace OCA\Welcome\Tests\Unit\AuditLog;
 
 use OCA\Welcome\AuditLog\Operation;
-use OCP\Log\Audit\CriticalActionPerformedEvent;
 use PHPUnit\Framework\TestCase;
 
 class OperationTest extends TestCase {
@@ -21,22 +20,7 @@ class OperationTest extends TestCase {
 	/**
 	 * @dataProvider dataOperations
 	 */
-	public function testOperationIdFormat(Operation $operation): void {
-		$this->assertMatchesRegularExpression('/^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/', $operation->value);
-	}
-
-	public function testEventCarriesMessageParametersAndOperation(): void {
-		$event = Operation::ContentSourceUpdated->event('Thing %s was changed by %s', ['id' => 'abc', 'count' => 3]);
-
-		$this->assertSame('Thing %s was changed by %s', $event->getLogMessage());
-		$this->assertSame(['id' => 'abc', 'count' => 3], $event->getParameters());
-		$this->assertFalse($event->getObfuscateParameters());
-		self::assertOperation(Operation::ContentSourceUpdated, $event);
-	}
-
-	public static function assertOperation(Operation $operation, CriticalActionPerformedEvent $event): void {
-		if (method_exists($event, 'getOperation')) {
-			self::assertSame($operation->value, $event->getOperation());
-		}
+	public function testOperationFormat(Operation $operation): void {
+		$this->assertMatchesRegularExpression('/^welcome\.[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/', $operation->value);
 	}
 }

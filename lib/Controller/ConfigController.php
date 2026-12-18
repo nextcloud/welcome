@@ -56,10 +56,10 @@ class ConfigController extends Controller {
 		}
 		if (array_key_exists('filePath', $values)) {
 			$filePath = $values['filepath'];
-			if($filePath === ''){
+			if ($filePath === '') {
 				$this->auditLogger->log(Operation::WidgetDisabled, 'Welcome widget was disabled by removing its content file');
 			} else {
-				$this->auditLogger->log(Operation::ContentSourceUpdated, 'Welcome widget content was set to file %s', 
+				$this->auditLogger->log(Operation::ContentSourceUpdated, 'Welcome widget content was set to file %s',
 					['filePath' => $filePath,]
 				);
 
