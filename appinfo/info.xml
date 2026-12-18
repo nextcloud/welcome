@@ -22,8 +22,8 @@
 
 💬 Configure a contact person to directly start a chat with (requires [Nextcloud Talk](https://apps.nextcloud.com/apps/spreed) to be installed)
     ]]></description>
-	<version>3.0.0</version>
-	<licence>agpl</licence>
+	<version>3.1.0</version>
+	<licence>AGPL-3.0-or-later</licence>
 	<author>Julien Veyssier</author>
 	<namespace>Welcome</namespace>
 	<documentation>
@@ -36,7 +36,7 @@
 	<screenshot>https://github.com/nextcloud/welcome/raw/main/img/screenshot1.jpg</screenshot>
 	<dependencies>
 		<php min-version="8.1"/>
-		<nextcloud min-version="32" max-version="35"/>
+		<nextcloud min-version="32" max-version="36"/>
 	</dependencies>
 	<settings>
 		<admin>OCA\Welcome\Settings\Admin</admin>

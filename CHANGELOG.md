@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 3.1.0 - 2026-12-18
+### Added
+- Support for NC36
+- audit logging
+
+### Changed
+- updated dependencies
+
+
 ## 3.0.0 - 2026-06-05
 ### Added
 - Support for NC35
